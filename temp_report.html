@@ -1,0 +1,34 @@
+
+        <!DOCTYPE html>
+        <html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <style>
+                body { background-color: #0d0d0d; color: #e0e0e0; font-family: 'Consolas', monospace; padding: 20px; }
+                h1 { border-bottom: 2px solid #ff4444; padding-bottom: 10px; color: #ffffff; text-transform: uppercase; }
+                .score-box { background: #1a1a1a; border: 1px solid #333; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; margin-bottom: 30px; border-radius: 5px; }
+                table { width: 100%; border-collapse: collapse; background: #1a1a1a; }
+                th, td { padding: 15px; text-align: left; border-bottom: 1px solid #333; }
+                th { color: #888; text-transform: uppercase; }
+                .CRITICAL { color: #ff4444; font-weight: bold; }
+                .HIGH { color: #ffbb33; font-weight: bold; }
+                .MEDIUM { color: #ffeb3b; font-weight: bold; }
+                .LOW { color: #00C851; font-weight: bold; }
+            </style>
+        </head>
+        <body>
+            <h1>Audit CyberSécurité - Dashboard</h1>
+            
+            <div class="score-box">
+                Niveau Global : <span style="color: #ff4444;">{'score_brut': 24, 'niveau': 'Risque Élevé', 'nb_findings': 6}</span>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Sévérité</th><th>Équipement</th><th>Règle</th><th>Description</th>
+                </tr>
+        <tr><td class='LOW'>LOW</td><td>crash_router_test</td><td>SEC-002</td><td>L'interface FastEthernet0/2 est active mais sans IP configurée.</td></tr><tr><td class='HIGH'>HIGH</td><td>crash_router_test</td><td>SEC-001</td><td>Telnet est potentiellement activé ou SSH est manquant sur les lignes VTY.</td></tr><tr><td class='MEDIUM'>MEDIUM</td><td>crash_router_test</td><td>SEC-101</td><td>L'interface FastEthernet0/1 est en mode accès sans Port Security.</td></tr><tr><td class='MEDIUM'>MEDIUM</td><td>crash_router_test</td><td>SEC-103</td><td>Conflit d'IP détecté : Vlan20 utilise la même adresse (172.16.0.1/255.255.255.0) que Vlan10.</td></tr><tr><td class='MEDIUM'>MEDIUM</td><td>crash_router_test</td><td>SEC-201</td><td>Le chiffrement global des mots de passe n'est pas activé.</td></tr><tr><td class='HIGH'>HIGH</td><td>crash_router_test</td><td>SEC-202</td><td>La communauté SNMP 'private' est une valeur par défaut très dangereuse.</td></tr>
+            </table>
+        </body>
+        </html>
+        

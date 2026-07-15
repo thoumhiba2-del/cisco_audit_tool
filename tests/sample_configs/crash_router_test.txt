@@ -1,0 +1,40 @@
+hostname Core-Switch-Disaster
+!
+! Attention : Il manque la commande "service password-encryption" exprès !
+!
+snmp-server community public RO
+!
+interface GigabitEthernet0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/1
+ no shutdown
+!
+interface GigabitEthernet0/2
+ switchport mode access
+ no shutdown
+!
+interface GigabitEthernet0/3
+ switchport mode trunk
+ switchport trunk native vlan 1
+ no shutdown
+!
+interface Vlan10
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+!
+interface Vlan20
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+!
+ip access-list extended WAN-IN
+ permit tcp any host 172.16.10.10 eq 80
+ permit ip any any
+!
+line vty 0 4
+ password cisco
+ login
+ transport input all
+!
+end
